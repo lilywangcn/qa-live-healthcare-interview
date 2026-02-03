@@ -8,25 +8,40 @@
       <a-menu v-model:selectedKeys="selectedKeys" mode="horizontal" class="nav-menu">
         <a-menu-item key="home" @click="navigateTo('/')">
           <HomeOutlined />
-          首页
+          {{ $t('header.home') }}
         </a-menu-item>
         <a-menu-item key="consultation" @click="navigateTo('/consultation')">
           <MessageOutlined />
-          问诊
+          {{ $t('header.consultation') }}
         </a-menu-item>
         <a-menu-item key="doctors" @click="navigateTo('/doctors')">
           <TeamOutlined />
-          医生
+          {{ $t('header.doctors') }}
         </a-menu-item>
         <a-menu-item key="about" @click="navigateTo('/about')">
           <InfoCircleOutlined />
-          关于
+          {{ $t('header.about') }}
         </a-menu-item>
       </a-menu>
-      <a-button type="primary" class="login-btn" @click="navigateTo('/doctor/login')">
-        <UserOutlined />
-        医生登录
-      </a-button>
+      <div class="header-right">
+        <a-dropdown>
+          <a-button>
+            <GlobalOutlined />
+            {{ $t('language.zh') }}
+            <DownOutlined />
+          </a-button>
+          <template #overlay>
+            <a-menu @click="handleLanguageChange">
+              <a-menu-item key="zh-CN">{{ $t('language.zh') }}</a-menu-item>
+              <a-menu-item key="en-US">{{ $t('language.en') }}</a-menu-item>
+            </a-menu>
+          </template>
+        </a-dropdown>
+        <a-button type="primary" class="login-btn" @click="navigateTo('/doctor/login')">
+          <UserOutlined />
+          {{ $t('header.login') }}
+        </a-button>
+      </div>
     </div>
   </a-layout-header>
 </template>
@@ -34,11 +49,13 @@
 <script setup lang="ts">
 import { ref, watch } from 'vue';
 import { useRouter, useRoute } from 'vue-router';
-import { HomeOutlined, MessageOutlined, TeamOutlined, InfoCircleOutlined, UserOutlined } from '@ant-design/icons-vue';
+import { HomeOutlined, MessageOutlined, TeamOutlined, InfoCircleOutlined, UserOutlined, GlobalOutlined, DownOutlined } from '@ant-design/icons-vue';
+import { useI18n } from 'vue-i18n';
 
 const router = useRouter();
 const route = useRoute();
 const selectedKeys = ref<string[]>(['home']);
+const { locale } = useI18n();
 
 watch(() => route.path, (newPath) => {
   if (newPath === '/') {
@@ -55,9 +72,20 @@ watch(() => route.path, (newPath) => {
 const navigateTo = (path: string) => {
   router.push(path);
 };
+
+const handleLanguageChange = ({ key }: { key: string }) => {
+  locale.value = key;
+  localStorage.setItem('language', key);
+};
 </script>
 
 <style scoped>
+/* 现有样式保持不变 */
+.header-right {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
 .header {
   background: #fff;
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
