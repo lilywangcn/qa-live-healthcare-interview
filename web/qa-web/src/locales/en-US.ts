@@ -20,7 +20,8 @@ export default {
     rooms: {
       title: 'Open Consultation Rooms',
       subtitle: 'The following doctor rooms are currently open, welcome to consult',
-      enter: 'Enter Room'
+      enter: 'Enter Room',
+      online: 'Online' // 添加在线的英文翻译
     }
   },
   header: {

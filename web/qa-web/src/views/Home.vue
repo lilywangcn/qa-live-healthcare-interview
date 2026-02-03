@@ -83,7 +83,7 @@
         >
           <div class="room-header">
             <img :src="doctor.avatar" :alt="doctor.name" class="doctor-avatar" />
-            <a-badge status="processing" text="在线" />
+            <a-badge status="processing" :text="$t('home.rooms.online')" /> <!-- 修改这一行 -->
           </div>
           <div class="room-body">
             <h3>{{ doctor.name }}</h3>

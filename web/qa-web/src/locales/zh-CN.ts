@@ -20,7 +20,8 @@ export default {
     rooms: {
       title: '开放诊室',
       subtitle: '以下医生诊室正在开放,欢迎咨询',
-      enter: '进入诊室'
+      enter: '进入诊室',
+      online: '在线' // 添加在线的中文翻译
     }
   },
   header: {
