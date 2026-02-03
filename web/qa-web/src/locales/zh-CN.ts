@@ -13,8 +13,14 @@ export default {
     },
     statistics: {
       doctors: '专业医生',
-      questions: '已解决问题',
-      patients: '服务患者'
+      questions: '问题总数',
+      active: '待响应问题',
+      sessions: '在线诊室'
+    },
+    rooms: {
+      title: '开放诊室',
+      subtitle: '以下医生诊室正在开放,欢迎咨询',
+      enter: '进入诊室'
     }
   },
   header: {

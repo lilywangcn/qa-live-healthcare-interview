@@ -13,8 +13,14 @@ export default {
     },
     statistics: {
       doctors: 'Professional Doctors',
-      questions: 'Solved Questions',
-      patients: 'Served Patients'
+      questions: 'Total Questions',
+      active: 'Pending Questions',
+      sessions: 'Online Rooms'
+    },
+    rooms: {
+      title: 'Open Consultation Rooms',
+      subtitle: 'The following doctor rooms are currently open, welcome to consult',
+      enter: 'Enter Room'
     }
   },
   header: {
