@@ -1,5 +1,6 @@
 package com.leansofx.qaserviceuser.entity;
 
+import com.fasterxml.jackson.annotation.JsonProperty;
 import java.util.List;
 
 public class Doctor {
@@ -12,13 +13,14 @@ public class Doctor {
     private String avatar;
     private String experience;
     private List<String> specialties;
+    @JsonProperty("isActive")
     private boolean isActive;
 
     // 构造方法、getter和setter
     public Doctor() {
     }
 
-    public Doctor(String id, String username, String password, String name, String title, String department, 
+    public Doctor(String id, String username, String password, String name, String title, String department,
                   String avatar, String experience, List<String> specialties, boolean isActive) {
         this.id = id;
         this.username = username;
