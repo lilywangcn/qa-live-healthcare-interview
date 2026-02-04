@@ -280,6 +280,12 @@ spring.datasource.driver-class-name=com.mysql.cj.jdbc.Driver
 ```properties
 server.port=8080
 ```
+运行命令
+
+```bash
+cd /Users/lilycn/Downloads/qa-live-healthcare-interview/server/qa-service-user
+./mvnw spring-boot:run
+```
 
 ## 6. 常见问题
 
