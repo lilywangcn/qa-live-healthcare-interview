@@ -8,37 +8,61 @@
       <a-menu v-model:selectedKeys="selectedKeys" mode="horizontal" class="nav-menu">
         <a-menu-item key="home" @click="navigateTo('/')">
           <HomeOutlined />
-          首页
+          {{ t('header.home') }}
         </a-menu-item>
         <a-menu-item key="consultation" @click="navigateTo('/consultation')">
           <MessageOutlined />
-          问诊
+          {{ t('header.consultation') }}
         </a-menu-item>
         <a-menu-item key="doctors" @click="navigateTo('/doctors')">
           <TeamOutlined />
-          医生
+          {{ t('header.doctors') }}
         </a-menu-item>
         <a-menu-item key="about" @click="navigateTo('/about')">
           <InfoCircleOutlined />
-          关于
+          {{ t('header.about') }}
         </a-menu-item>
       </a-menu>
-      <a-button type="primary" class="login-btn" @click="navigateTo('/doctor/login')">
-        <UserOutlined />
-        医生登录
-      </a-button>
+      <div class="header-actions">
+        <a-dropdown>
+          <a-button class="language-btn">
+            <GlobalOutlined />
+            {{ currentLanguage }}
+          </a-button>
+          <template #overlay>
+            <a-menu @click="handleLanguageChange">
+              <a-menu-item key="zh-CN">
+                <span :class="{ active: locale === 'zh-CN' }">中文</span>
+              </a-menu-item>
+              <a-menu-item key="en-US">
+                <span :class="{ active: locale === 'en-US' }">English</span>
+              </a-menu-item>
+            </a-menu>
+          </template>
+        </a-dropdown>
+        <a-button type="primary" class="login-btn" @click="navigateTo('/doctor/login')">
+          <UserOutlined />
+          {{ t('header.doctorLogin') }}
+        </a-button>
+      </div>
     </div>
   </a-layout-header>
 </template>
 
 <script setup lang="ts">
-import { ref, watch } from 'vue';
+import { ref, watch, computed } from 'vue';
 import { useRouter, useRoute } from 'vue-router';
-import { HomeOutlined, MessageOutlined, TeamOutlined, InfoCircleOutlined, UserOutlined } from '@ant-design/icons-vue';
+import { useI18n } from 'vue-i18n';
+import { HomeOutlined, MessageOutlined, TeamOutlined, InfoCircleOutlined, UserOutlined, GlobalOutlined } from '@ant-design/icons-vue';
 
 const router = useRouter();
 const route = useRoute();
+const { t, locale } = useI18n();
 const selectedKeys = ref<string[]>(['home']);
+
+const currentLanguage = computed(() => {
+  return locale.value === 'zh-CN' ? '中文' : 'English';
+});
 
 watch(() => route.path, (newPath) => {
   if (newPath === '/') {
@@ -54,6 +78,11 @@ watch(() => route.path, (newPath) => {
 
 const navigateTo = (path: string) => {
   router.push(path);
+};
+
+const handleLanguageChange = ({ key }: { key: string }) => {
+  locale.value = key;
+  localStorage.setItem('locale', key);
 };
 </script>
 
@@ -108,6 +137,18 @@ const navigateTo = (path: string) => {
   line-height: 64px;
 }
 
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.language-btn {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
 .login-btn {
   background: #52c41a;
   border-color: #52c41a;
@@ -116,5 +157,10 @@ const navigateTo = (path: string) => {
 .login-btn:hover {
   background: #73d13d;
   border-color: #73d13d;
+}
+
+:deep(.ant-dropdown-menu-item span.active) {
+  color: #1890ff;
+  font-weight: 600;
 }
 </style>
