@@ -31,6 +31,21 @@ export default {
     about: '关于',
     login: '医生登录'
   },
+  footer: {
+    title: 'QA Live Healthcare',
+    subtitle: '专业的在线医疗问诊平台',
+    description: '为您提供便捷、专业的医疗咨询服务',
+    quickLinks: '快速链接',
+    contactUs: '联系我们',
+    legal: '法律信息',
+    hotline: '客服热线: 400-123-4567',
+    serviceTime: '服务时间: 周一至周日 8:00-22:00',
+    email: '邮箱: service@qalive.com',
+    privacyPolicy: '隐私政策',
+    terms: '服务条款',
+    disclaimer: '医疗免责声明',
+    copyright: '© 2025 QA Live Healthcare. 保留所有权利。'
+  },
   language: {
     zh: '中文',
     en: 'English'

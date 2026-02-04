@@ -27,7 +27,7 @@
         <a-dropdown>
           <a-button>
             <GlobalOutlined />
-            {{ $t('language.zh') }}
+            {{ locale === 'zh-CN' ? $t('language.zh') : $t('language.en') }}
             <DownOutlined />
           </a-button>
           <template #overlay>
