@@ -1,0 +1,24 @@
+# 环境变量文件
+.env
+
+# Docker 相关
+docker-compose.override.yml
+
+# 数据库备份文件
+*.sql.backup
+*.dump
+
+# IDE 相关
+.idea/
+.vscode/
+*.iml
+
+# 操作系统相关
+.DS_Store
+Thumbs.db
+
+# 日志文件
+*.log
+
+# Node modules
+node_modules/
