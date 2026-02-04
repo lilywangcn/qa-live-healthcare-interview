@@ -48,17 +48,32 @@
 </template>
 
 <script setup lang="ts">
-import { computed } from 'vue';
+import { ref, onMounted } from 'vue';
 import { useRouter } from 'vue-router';
-import { store, Doctor } from '../store';
+import { Doctor } from '../store';
+import axios from 'axios';
 
 const router = useRouter();
+const allDoctors = ref<Doctor[]>([]);
 
-const allDoctors = computed(() => store.state.doctors);
+const fetchDoctors = async () => {
+  try {
+    const response = await axios.get('http://localhost:8080/api/doctors');
+    allDoctors.value = response.data;
+  } catch (error) {
+    console.error('获取医生列表失败:', error);
+    // 可以添加错误处理，如显示错误提示
+  }
+};
 
 const goToConsultation = (doctor: Doctor) => {
   router.push(`/consultation/${doctor.username}`);
 };
+
+// 页面加载时获取医生列表
+onMounted(() => {
+  fetchDoctors();
+});
 </script>
 
 <style scoped>
