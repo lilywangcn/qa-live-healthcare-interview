@@ -1,0 +1,42 @@
+version: '3.8'
+
+services:
+  mysql:
+    image: mysql:8.0
+    container_name: healthcare_mysql
+    restart: always
+    environment:
+      MYSQL_ROOT_PASSWORD: root_password
+      MYSQL_DATABASE: healthcare_db
+      MYSQL_USER: healthcare_user
+      MYSQL_PASSWORD: healthcare_password
+    ports:
+      - "3306:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+      - ./init.sql:/docker-entrypoint-initdb.d/init.sql  # 挂载初始化脚本
+    networks:
+      - healthcare_network
+
+  phpmyadmin:
+    image: phpmyadmin/phpmyadmin
+    container_name: healthcare_phpmyadmin
+    restart: always
+    environment:
+      PMA_HOST: mysql
+      PMA_PORT: 3306
+      PMA_USER: healthcare_user
+      PMA_PASSWORD: healthcare_password
+    ports:
+      - "8080:80"
+    depends_on:
+      - mysql
+    networks:
+      - healthcare_network
+
+volumes:
+  mysql_data:
+
+networks:
+  healthcare_network:
+    driver: bridge
